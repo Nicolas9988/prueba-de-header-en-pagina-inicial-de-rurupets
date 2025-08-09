@@ -1,0 +1,32 @@
+describe('Prueba E2E en Rurupets',()=>{
+describe('Validando pagina inicial de Rurupets',()=>{
+    it('Validando pagina, Header: Titulo, logo, color del logo, links, probando funcion ::hover en links, color de fondo',()=>{
+    //Validando pagina y titulo///////////////////////////////////////////////////
+    cy.visit('http://127.0.0.1:5500/index.html')//Valida la pagina
+
+    cy.title().should('eq','Rurupets - Peluquería Canina')//Valida el titulo
+
+    //Validando logo y color de logo///////////////////////////////////////////// 
+    cy.contains('Rurupets').should('exist').and('be.visible')//Valida que exista el logo 
+
+    cy.get('.logo').then(($el) => {
+    const ColorLogo = getComputedStyle($el[0]).getPropertyValue('--primary-color').trim()//Valida el color del logo 
+    expect(ColorLogo).to.eq('#5C6BC0')
+
+    //Validando links de navegacion////////////////////////////////////////////
+    cy.contains('Acerca de Nosotros').should('exist').and('be.visible')//Valida que exista el link acerca de nosotros
+
+    cy.contains('Servicios de Peluquería').should('exist').and('be.visible')//Valida que exista el link servicio de peluqueria
+
+    cy.contains('Catálogo').should('exist').and('be.visible')//Valida que exista el link Catalogo
+
+    cy.contains('Contáctame').should('exist').and('be.visible')//Valida que exista el link contactame
+
+    cy.get('.nav-list').trigger('mouseover')//Valida la funcion ::hover en los links
+
+    cy.get('header').then(($Ni) => {
+    const HeaderColorFondo = getComputedStyle($Ni[0]).getPropertyValue('--white').trim(); //Valida el color de fonde del <header>
+    expect(HeaderColorFondo).to.eq('#ffffff')
+})
+})
+})
